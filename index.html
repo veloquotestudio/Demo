@@ -2125,7 +2125,7 @@
       <div class="modal-header">
         <div>
           <h3 class="modal-title" id="owner-modal-title">Shop Owner: Customize Rates &amp; Branding</h3>
-          <div style="font-size:12px; color:var(--text-muted);">Live preview saves locally &middot; Export downloads your ready-to-host index.html</div>
+          <div style="font-size:12px; color:var(--text-muted);">Live preview saves locally in your browser so you can test your studio&#39;s pricing.</div>
         </div>
         <button type="button" class="modal-close" data-close-modal="owner-modal" aria-label="Close owner editor">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
@@ -2203,7 +2203,6 @@
       <div class="modal-footer">
         <button type="button" class="btn-secondary" id="btn-owner-reset" style="min-height:40px; padding:8px 14px;">Reset Defaults</button>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button type="button" class="btn-secondary" id="btn-owner-export" style="min-height:40px; padding:8px 14px; border-color:rgba(229,169,59,0.45); color:var(--accent);">Export Live index.html</button>
           <button type="button" class="btn-primary" id="btn-owner-save" style="width:auto; min-height:40px; padding:8px 18px;">Save &amp; Apply</button>
         </div>
       </div>
@@ -3251,7 +3250,8 @@
         showToast('Studio rates & branding updated');
       });
 
-      document.getElementById('btn-owner-export').addEventListener('click', exportProductionHtml);
+      const exportBtn = document.getElementById('btn-owner-export');
+      if (exportBtn) exportBtn.addEventListener('click', exportProductionHtml);
 
       document.getElementById('btn-owner-reset').addEventListener('click', function () {
         try { window.localStorage.removeItem(getStorageKey()); } catch (e) {}
